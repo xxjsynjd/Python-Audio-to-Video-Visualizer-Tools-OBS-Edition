@@ -4,6 +4,15 @@
 > OBS Studio 本体在 Termux/aarch64 上的移植、补丁、打包在另一个仓库：
 > **https://github.com/xxjsynjd/OBS-Studio-For-Termux**
 > 上游音频可视化脚本在 **https://github.com/xxjsynjd/Python**。
+>
+> **两者不是重复品，是同一套可视化算法的两种落地**：
+>
+> | 用途 | 仓库 | 形态 | 输出 |
+> |---|---|---|---|
+> | **直播**（实时上屏） | 本仓库 pyviz | OBS 输入源，挂在 OBS 时钟上逐帧渲染，FFT 每帧实时算 | 直接进 OBS 画面，推流/录制时就在画面里，可拖拽布局、叠在摄像头画面上 |
+> | **做视频**（离线成片） | `xxjsynjd/Python` | 独立 Python 渲染脚本，逐帧出 PNG 再交给 FFmpeg 合成 | 落地成 mp4，离线、可无人值守、可批量出片 |
+>
+> 简单说：**要不要实时**决定用哪个。直播间要跟着音乐动、观众当场看到，用 pyviz；要出一段成片、发视频平台，用 Python 版。算法模块（频谱/示波器/仪表）共用。
 > 本仓库是从 OBS-Studio-For-Termux 用 `git subtree split` 拆出来的，历史完整保留。
 
 
