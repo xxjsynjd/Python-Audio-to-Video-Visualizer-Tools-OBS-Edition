@@ -1,4 +1,8 @@
-/* pyviz — 「媒体源(高级)」：把 Python 可视化工具集的模块搬进 OBS 作为可布局图层 */
+/* pyviz — 「媒体源(高级)」：把 Python 可视化工具集的模块搬进 OBS 作为可布局图层
+ *
+ * 作者 / Author：沈诗淳（xxjsynjd） <https://github.com/xxjsynjd>
+ * 主页 / 跨平台 ID：信息技术疑难解答 · 项目：CamStream / LanCast / OBS-Studio-For-Termux
+ */
 #include <obs-module.h>
 #include "font_bits.h"
 #include <graphics/graphics.h>

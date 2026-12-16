@@ -9,6 +9,9 @@
  * 未实现（Windows 上仍走 OBS 属性页）：参数编辑、裁剪四边。
  *
  * 注意：MOD_ID / MOD_CN / DEF_RECT 必须与 pyviz.c 的 MODS 表保持一致。
+ *
+ * 作者 / Author：沈诗淳（xxjsynjd） <https://github.com/xxjsynjd>
+ * 主页 / 跨平台 ID：信息技术疑难解答 · 项目：CamStream / LanCast / OBS-Studio-For-Termux
  */
 
 #define WIN32_LEAN_AND_MEAN

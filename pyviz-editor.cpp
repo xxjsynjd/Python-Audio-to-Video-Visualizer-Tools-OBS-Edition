@@ -1,4 +1,8 @@
-/* 布局编辑器：模块列表 + 画布拖拽 + 模块右键参数菜单 */
+/* 布局编辑器：模块列表 + 画布拖拽 + 模块右键参数菜单
+ *
+ * 作者 / Author：沈诗淳（xxjsynjd） <https://github.com/xxjsynjd>
+ * 主页 / 跨平台 ID：信息技术疑难解答 · 项目：CamStream / LanCast / OBS-Studio-For-Termux
+ */
 #include <obs-module.h>
 #include <dlfcn.h>
 #include <QtWidgets/QDialog>
