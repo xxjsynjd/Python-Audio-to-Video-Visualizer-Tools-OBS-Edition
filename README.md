@@ -1,3 +1,9 @@
+> **本仓库只装 pyviz 这一个 OBS 输入源插件**（媒体源(高级)，源 ID `pyviz_source`）。
+> OBS Studio 本体在 Termux/aarch64 上的移植、补丁、打包在另一个仓库：
+> **https://github.com/xxjsynjd/OBS-Studio-For-Termux**
+> 上游音频可视化脚本在 **https://github.com/xxjsynjd/Python**。
+> 本仓库是从 OBS-Studio-For-Termux 用 `git subtree split` 拆出来的，历史完整保留。
+
 # pyviz —— 媒体源(高级)
 
 **Python Audio to Video Visualizer Tools · OBS Edition（PATVVT · OBS Edition）** 的插件本体。
