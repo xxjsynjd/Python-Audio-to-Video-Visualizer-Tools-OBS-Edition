@@ -38,7 +38,7 @@
 
 13个模块(每个模块的右键菜单=对应Python脚本的CLI参数)：
 
-`VU_Meter`/`Spectrum_2d`/`Spectrum3DAudacious`//`Oscilloscope`/`LoudMeter`/`ThrustMeter`/`TitleLineBar`/`ProgressBar`/`NoiseGateMeter`/`PhaseMeter`/`PitchMeter`/`SpeakerMeter`/`VibrationMeter`
+`VU_Meter`/`Spectrum_2d`/`Spectrum3DAudacious`/`Oscilloscope`/`LoudMeter`/`ThrustMeter`/`TitleLineBar`/`ProgressBar`/`NoiseGateMeter`/`PhaseMeter`/`PitchMeter`/`SpeakerMeter`/`VibrationMeter`
 
 全部13个模块都是**原生几何重画**(不调用Python)，数据来自内嵌媒体源解码出的真实 PCM：
 VU分段电平条/频谱(竖条·横条两态，可对数或线性)/3D透视底盘+纵深柱/示波器波形折线+余晖/响度三区条+目标线/低频推力分段表/标题条版式块/播放进度条(跟`media_get_time`真实走)/噪声门(开/关门限双线+状态灯+滞回)/相位指针(相邻样本归一化相关)/音高(4×降采样自相关估F0)/
