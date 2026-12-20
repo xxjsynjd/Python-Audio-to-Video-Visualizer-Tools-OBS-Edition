@@ -82,7 +82,7 @@ mp_media解码 → ffmpeg_source_get_audio() → obs_source_output_audio(s->sour
    →`obs_properties_set_flags(p, OBS_PROPERTIES_DEFER_UPDATE)`，只有点"确定"才生效。
 2. **点取消后回到旧值**：取消时前端会用旧设置再`update`一次，看起来像"文件被还原"。
    →`get_properties()`里记录打开属性页时的快照(`snap_*`)，`sync_media()`里比对
-   "incoming == 快照 ≠ 已应用" → 判定为取消回退，直接保持当前播放不动(日志
+   "incoming==快照 ≠ 已应用" → 判定为取消回退，直接保持当前播放不动(日志
   `检测到取消回退，保持当前播放不变`)。
 
 ## 五、布局编辑器(按OBS变换语义)
@@ -118,7 +118,7 @@ OBS自己的旋转是`gs_matrix_rotaa4f(0,0,-1, RAD(deg))`(轴-1、角度用弧�
 
 渲染不依赖固定像素，全部按当前矩形尺寸算：
 
--`render_vu()`：`w >= h *1.6`→ 横向电平条，否则竖向电平柱(峰值刻度一起转向)。
+-`render_vu()`：`w >=h *1.6`→ 横向电平条，否则竖向电平柱(峰值刻度一起转向)。
 -`render_spectrum()`：`w > h *1.6`→ 竖条频谱，否则横条频谱(低频在左/下)。
 - 其余模块(示波器/推力表/进度条/响度条)同样按`w/h`比值换向或等比缩放。
 - 结论：把模块拉成"面包条"就是横向，拉成"竖条"就是竖向，不需要手动切模式。
@@ -206,7 +206,7 @@ cp frontend/obs $PREFIX/bin/obs
 - **五种渐变**`spec3d_gradient`：`linear (x+1)/2`/`radial √(x²+yn²)/√2`/`reflected |x|`/`diamond (|x|+|yn|)/2`/`angular atan2(yn,x)/2π`；另有`hue_reverse`(t取负)与`flip_freq`(x_c反号)。
 - **纵深透明蒙版**`mask_wb`：近端 alpha=1、远端 alpha=0(脚本`white-to-black`预设)；三点`mask_near/mask_far/mask_mid`可调，按 PS 色标中点语义两段线性插值。
 - **云台三轴**`rot_x/rot_y/rot_z`：按脚本`project()`的欧拉顺序 X→Y→Z 绕场景旋转。
-- 绘制顺序改为先远后近(`jj = n_used-1→ 0`)，修正远排整片盖掉近排的问题；顶点增加 NaN/Inf 过滤。
+- 绘制顺序改为先远后近(`jj=n_used-1→ 0`)，修正远排整片盖掉近排的问题；顶点增加 NaN/Inf 过滤。
 - 参数容器上限由12 扩到 32，修掉第13项以后(`osc_period/yaw_offset/persp/x_span/depth/scale_*/y_offset`)被读成 0 的问题。
 
 ## 对象层(`--image-add`/`--text-add`)
@@ -254,11 +254,11 @@ cp frontend/obs $PREFIX/bin/obs
 每个对象槽多了一项`层级 layer`(-50..50，整数)和一个`图层名`，属性页顶部会显示一行「层级总览(后→前)」，点开就能看到当前叠放次序。
 
 -`layer < 0`：画在频谱柱条之前，会被柱条遮挡(等价于旧的`clip`)
--`layer >= 0`：压在柱条之上，越大越靠前
+-`layer >=0`：压在柱条之上，越大越靠前
 - 同一侧按数值升序绘制，数值大的盖住数值小的；数值相同则按槽号1→2→3
 -`贴到最前(text-float)`仍是最高优先级：勾上就无视 layer，永远最后画
 
-每个对象槽另有四个按钮，改完即时生效(直接写`obj<N>_layer`并刷新源)：`置顶`=当前最大层+1，`置底`= 当前最小层-1，`上移一层`/`下移一层`= ±1。
+每个对象槽另有四个按钮，改完即时生效(直接写`obj<N>_layer`并刷新源)：`置顶`=当前最大层+1，`置底`=当前最小层-1，`上移一层`/`下移一层`=±1。
 
 兼容旧场景：`layer`没被用户设过时，按旧`clip`语义推算(clip 勾着 →`-(N+1)`放柱条后，否则`N`)，所以老布局不会因为新增字段而跳到最前面。
 
