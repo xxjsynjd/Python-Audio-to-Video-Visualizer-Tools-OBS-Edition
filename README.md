@@ -1,7 +1,7 @@
-> 作者：**沈诗淳**（GitHub [`xxjsynjd`](https://github.com/xxjsynjd)）· 全网 ID「信息技术疑难解答」
+> 作者：**沈诗淳**(GitHub [`xxjsynjd`](https://github.com/xxjsynjd))· 全网ID「信息技术疑难解答」
 
-> **本仓库只装 pyviz 这一个 OBS 输入源插件**（媒体源(高级)，源 ID `pyviz_source`）。
-> OBS Studio 本体在 Termux/aarch64 上的移植、补丁、打包在另一个仓库：
+> **本仓库只装pyviz这一个OBS输入源插件**(媒体源(高级)，源ID `pyviz_source`)。
+> OBS Studio本体在Termux/aarch64上的移植、补丁、打包在另一个仓库：
 > **https://github.com/xxjsynjd/OBS-Studio-For-Termux**
 > 上游音频可视化脚本在 **https://github.com/xxjsynjd/Python**。
 >
@@ -9,115 +9,110 @@
 >
 > | 用途 | 仓库 | 形态 | 输出 |
 > |---|---|---|---|
-> | **直播**（实时上屏） | 本仓库 pyviz | OBS 输入源，挂在 OBS 时钟上逐帧渲染，FFT 每帧实时算 | 直接进 OBS 画面，推流/录制时就在画面里，可拖拽布局、叠在摄像头画面上 |
-> | **做视频**（离线成片） | `xxjsynjd/Python` | 独立 Python 渲染脚本，逐帧出 PNG 再交给 FFmpeg 合成 | 落地成 mp4，离线、可无人值守、可批量出片 |
+> | **直播**(实时上屏) | 本仓库pyviz | OBS输入源，挂在OBS时钟上逐帧渲染，FFT每帧实时算 | 直接进OBS画面，推流/录制时就在画面里，可拖拽布局、叠在摄像头画面上 |
+> | **做视频**(离线成片) | `xxjsynjd/Python` | 独立Python渲染脚本，逐帧出PNG再交给FFmpeg合成 | 落地成mp4，离线、可无人值守、可批量出片 |
 >
-> 简单说：**要不要实时**决定用哪个。直播间要跟着音乐动、观众当场看到，用 pyviz；要出一段成片、发视频平台，用 Python 版。算法模块（频谱/示波器/仪表）共用。
-> 本仓库是从 OBS-Studio-For-Termux 用 `git subtree split` 拆出来的，历史完整保留。
+> 简单说：**要不要实时**决定用哪个。直播间要跟着音乐动、观众当场看到，用pyviz；要出一段成片、发视频平台，用Python版。算法模块(频谱/示波器/仪表)共用。
+> 本仓库是从OBS-Studio-For-Termux用`git subtree split`拆出来的，历史完整保留。
 
 
 # pyviz —— 媒体源(高级)
 
-**Python Audio to Video Visualizer Tools · OBS Edition（PATVVT · OBS Edition）** 的插件本体。
+**Python Audio to Video Visualizer Tools · OBS Edition(PATVVT · OBS Edition)** 的插件本体。
 
-把 **xxjsynjd/Python 音频可视化脚本** 做成一个 OBS 输入源，并把 **OBS 原版媒体源（`ffmpeg_source`）** 的能力整体融进来。
+把**xxjsynjd/Python音频可视化脚本**做成一个OBS输入源，并把**OBS原版媒体源(`ffmpeg_source`)**的能力整体融进来。
 
 - 源显示名：`媒体源(高级)`
-- 源 ID：`pyviz_source`
-- 图标：OBS 默认三角形（不额外注册）
-- 源列表右键：`编辑界面布局...`（前端补丁注入，见下）
+- 源ID：`pyviz_source`
+- 图标：OBS默认三角形(不额外注册)
+- 源列表右键：`编辑界面布局...`(前端补丁注入，见下)
 
 ## 一、结构
 
 | 部分 | 文件 | 说明 |
 |---|---|---|
-| 源实现 | `pyviz.c` | 注册源、音频回调、FFT、8 个可视化模块渲染、内嵌媒体源、属性页 |
-| 布局编辑器 | `pyviz-editor.cpp` | Qt 对话框：模块拖拽/缩放/右键参数/旋转/裁剪/对齐；导出 `pyviz_open_layout_editor` |
-| 前端注入 | `~/obs-studio/frontend/widgets/OBSBasic_SceneItems.cpp` | `CreateSourcePopupMenu` 里加菜单项，`dlsym` 取编辑器入口 |
+| 源实现 | `pyviz.c` | 注册源、音频回调、FFT、8个可视化模块渲染、内嵌媒体源、属性页 |
+| 布局编辑器 | `pyviz-editor.cpp` | Qt对话框：模块拖拽/缩放/右键参数/旋转/裁剪/对齐；导出`pyviz_open_layout_editor` |
+| 前端注入 | `~/obs-studio/frontend/widgets/OBSBasic_SceneItems.cpp` | `CreateSourcePopupMenu`里加菜单项，`dlsym`取编辑器入口 |
 | 数据 | `data/solid.effect`、`data/locale/*.ini` | 纯色矩形 effect、中英文案 |
 
-13 个模块（每个模块的右键菜单 = 对应 Python 脚本的 CLI 参数）：
+13个模块(每个模块的右键菜单=对应Python脚本的CLI参数）：
 
-`VU_Meter` / `Spectrum_2d` / `Spectrum3DAudacious` / `Oscilloscope` / `LoudMeter` / `ThrustMeter` /
-`TitleLineBar` / `ProgressBar` / `NoiseGateMeter` / `PhaseMeter` / `PitchMeter` / `SpeakerMeter` / `VibrationMeter`
+`VU_Meter`/`Spectrum_2d`/`Spectrum3DAudacious` //`Oscilloscope`/`LoudMeter`/`ThrustMeter`/`TitleLineBar` / `ProgressBar`/`NoiseGateMeter`/`PhaseMeter`/`PitchMeter`/`SpeakerMeter`/`VibrationMeter`
 
-全部 13 个模块都是**原生几何重画**（不调用 Python），数据来自内嵌媒体源解码出的真实 PCM：
-VU 分段电平条 / 频谱（竖条·横条两态，可对数或线性）/ 3D 透视底盘+纵深柱 / 示波器波形折线+余晖 /
-响度三区条+目标线 / 低频推力分段表 / 标题条版式块 / 播放进度条（跟 `media_get_time` 真实走）/
-噪声门（开/关门限双线+状态灯+滞回） / 相位指针（相邻样本归一化相关） / 音高（4× 降采样自相关估 F0） /
-扬声器（低频 sub 与高频 tweet 能量对比） / 振动环（lowpass 能量点亮环形 24 段）。
+全部13个模块都是**原生几何重画**(不调用Python)，数据来自内嵌媒体源解码出的真实 PCM：
+VU分段电平条/频谱(竖条·横条两态，可对数或线性)/3D透视底盘+纵深柱/示波器波形折线+余晖/响度三区条+目标线/低频推力分段表/标题条版式块/播放进度条(跟`media_get_time`真实走)/噪声门(开/关门限双线+状态灯+滞回)/相位指针(相邻样本归一化相关)/音高(4×降采样自相关估F0)/
+扬声器(低频sub与高频tweet能量对比)/振动环(lowpass能量点亮环形24 段)。
 
-## 二、音频从哪来（对照 `plugins/obs-ffmpeg/obs-ffmpeg-source.c`）
+## 二、音频从哪来(对照`plugins/obs-ffmpegobs-ffmpeg-source.c`)
 
-原版媒体源的音频**不是桌面音频**，而是它自己解码出来的 PCM：
+原版媒体源的音频**不是桌面音频**，而是它自己解码出来的PCM：
 
 ```
-mp_media 解码 → ffmpeg_source_get_audio() → obs_source_output_audio(s->source, a)
+mp_media解码 → ffmpeg_source_get_audio() → obs_source_output_audio(s->source, a)
 ```
 
-因此 pyviz 的做法是：内部建一个**真实的** `ffmpeg_source` 实例（名 `pyviz-内核媒体`），
-在它身上 `obs_source_add_audio_capture_callback(on_audio)`，分析的就是这段真实 PCM。
+因此pyviz的做法是：内部建一个**真实的** `ffmpeg_source` 实例(名 `pyviz-内核媒体`)，
+在它身上`obs_source_add_audio_capture_callback(on_audio)`，分析的就是这段真实PCM。
 只有媒体没开或加载失败时，才回退到"枚举一个带音频输出的源"兜底。
 
-- 视频画面：同一实例在 `pyviz_render()` 里先画，铺在可视化模块下层（可关）。
-- 该实例用 `obs_source_create_private()` 建，**不会**被写进场景集合、也不会出现在混音器（否则每次重启都会多出一个 `pyviz-内核媒体 2`）。
-- 首次渲染时补一次 `obs_source_media_restart()`，解决"创建后没 open、不出版面"。
-- `get_defaults()` 里把这些键的默认值也补上（与原版一致），避免属性页首次读成 0
-  把 `buffering_mb` 压到 1、`speed_percent` 压到 10、`hw_decode` 变成关。
+- 视频画面：同一实例在`pyviz_render()`里先画，铺在可视化模块下层（可关）。
+- 该实例用`obs_source_create_private()`建，**不会**被写进场景集合、也不会出现在混音器(否则每次重启都会多出一个`pyviz-内核媒体2`)。
+- 首次渲染时补一次`obs_source_media_restart()`，解决"创建后没 open、不出版面"。
+- `get_defaults()`里把这些键的默认值也补上(与原版一致)，避免属性页首次读成 0
+  把`buffering_mb`压到1、`speed_percent`压到10、`hw_decode`变成关。
 
-媒体参数（`hw_decode` / `buffering_mb` / `speed_percent` / `reconnect_delay_sec` /
-  `color_range` / `ffmpeg_options` 等）用 `obs_data_apply()` 整体透传给内嵌实例，
-  默认值与原版 `get_defaults` 一致。
+媒体参数(`hw_decode`/`buffering_mb`/`speed_percent`/`reconnect_delay_sec`/`color_range`/`ffmpeg_options`等)用 `obs_data_apply()` 整体透传给内嵌实例，
+  默认值与原版`get_defaults 一致。
 
-媒体状态/时长/进度通过 `OBS_SOURCE_CONTROLLABLE_MEDIA` 整套接口透传：
-`media_play_pause` / `media_restart` / `media_stop` / `media_get_state` /
-`media_get_duration` / `media_get_time`。
+媒体状态/时长/进度通过`OBS_SOURCE_CONTROLLABLE_MEDIA`整套接口透传：
+`media_play_pause`/`media_restart`/`media_stop`/`media_get_state`/`media_get_duration`/`media_get_time`。
 
-## 三、画面填充（`media_fit`）
+## 三、画面填充(`media_fit`)
 
 | 值 | 行为 |
 |---|---|
-| 0 | 拉伸铺满（会变形） |
-| 1 | 等比适应（留黑边） |
-| 2 | 等比裁剪铺满（默认，等价 CSS `object-fit: cover`） |
+| 0 | 拉伸铺满(会变形) |
+| 1 | 等比适应(留黑边) |
+| 2 | 等比裁剪铺满(默认，等价CSS `object-fit: cover`) |
 
-## 四、属性页的两个坑（已修）
+## 四、属性页的两个坑(已修)
 
-1. **即时 update**：OBS 属性页每敲一个字都会 `update`，导致切歌变"边打边重播"。
+1. **即时update**：OBS属性页每敲一个字都会`update`，导致切歌变"边打边重播"。
    → `obs_properties_set_flags(p, OBS_PROPERTIES_DEFER_UPDATE)`，只有点"确定"才生效。
-2. **点取消后回到旧值**：取消时前端会用旧设置再 `update` 一次，看起来像"文件被还原"。
-   → `get_properties()` 里记录打开属性页时的快照（`snap_*`），`sync_media()` 里比对
+2. **点取消后回到旧值**：取消时前端会用旧设置再`update`一次，看起来像"文件被还原"。
+   → `get_properties()` 里记录打开属性页时的快照(`snap_*`)，`sync_media()` 里比对
    "incoming == 快照 ≠ 已应用" → 判定为取消回退，直接保持当前播放不动（日志
    `检测到取消回退，保持当前播放不变`）。
 
-## 五、布局编辑器（按 OBS 变换语义）
+## 五、布局编辑器(按OBS变换语义)
 
-- 打开方式：属性页 `编辑界面布局...` 按钮；或源列表右键 `编辑界面布局...`。
-- 每个模块一个矩形，坐标归一化（0~1）。
-- **像普通窗口一样**：拖块内 = 移动，拖四个角 / 四条边 = 缩放（光标随边角变化；
-  四角 18px、四边 7px 判定带宽；x/y/w/h 都做了越界钳制，拖起来不漂移）。
-- 右键（画布上直接右键模块，或左侧列表项右键）：
-  - 脚本参数（数值/开关系项），改完立刻 `obs_source_update`；
-  - `位置与尺寸…`（X/Y/宽/高 精确输入，备用路径）；
-  - `旋转` → `0° / 90° / 180° / 270°`；
-  - `对齐到画布` → 九宫格（左上…右下，边距 2%）；
-  - `裁剪（左/上/右/下）…`（0~0.45，比例）；
+- 打开方式：属性页`编辑界面布局...`按钮；或源列表右键`编辑界面布局...`。
+- 每个模块一个矩形，坐标归一化(0~1)。
+- **像普通窗口一样**：拖块内=移动，拖四个角/四条边=缩放(光标随边角变化；
+  四角18px、四边7px判定带宽；x/y/w/h都做了越界钳制，拖起来不漂移)。
+- 右键(画布上直接右键模块，或左侧列表项右键)：
+  - 脚本参数(数值/开关系项)，改完立刻`obs_source_update`；
+  - `位置与尺寸…`(X/Y/宽/高 精确输入，备用路径)；
+  - `旋转` → `0°/90°/180°/270°`；
+  - `对齐到画布` → 九宫格(左上…右下，边距2%)；
+  - `裁剪(左/上/右/下)…`(0~0.45，比例)；
   - `铺满画布`、`显示 / 隐藏该模块`、`全部复位为默认`。
 - 拖完自动存盘：`save()` 里 `dlsym(RTLD_DEFAULT, "obs_frontend_save")`，有就立刻写场景集合，
-  所以拖完直接关 OBS 不会回退。
-- 皮肤跟随 OBS 当前主题：构造时 `setStyleSheet(qApp->styleSheet())`。
-- 勾选状态以 `obs_source_get_settings()` 回填，`QSignalBlocker` 防止构造期误写。
+  所以拖完直接关OBS不会回退。
+- 皮肤跟随OBS当前主题：构造时 `setStyleSheet(qApp->styleSheet())`。
+- 勾选状态以`obs_source_get_settings()`回填，`QSignalBlocker` 防止构造期误写。
 
-### 旋转与裁剪在渲染里的口径（对照 `libobs/obs-source.c:2609`）
+### 旋转与裁剪在渲染里的口径(对照 `libobs/obs-source.c:2609`)
 
-OBS 自己的旋转是 `gs_matrix_rotaa4f(0,0,-1, RAD(deg))`（轴 -1、角度用弧度）。pyviz 照抄：
+OBS自己的旋转是`gs_matrix_rotaa4f(0,0,-1, RAD(deg))`(轴-1、角度用弧度)。pyviz照抄：
 
 - 以模块内框中心为锚点，`translate → rotate → translate(-cw/2,-ch/2)`；
-- 90°/270° 时**内容宽高互换再画**（`cw=ih, ch=iw`），旋转后正好填满内框，**不做非等比拉伸**，
-  所以横条频谱转 90° 会变成真正的竖条形态，而不是被压扁；
-- 裁剪 = 绘制区收到内框（`ix/iy/iw/ih`），模块按内框重画，等价 OBS crop 的观感；
-- 数学已用 4×4 矩阵离线校验（横条 400×100、竖条 80×600、方块 300×300 × 4 个角度，
-  12/12 组旋转后包围盒与原内框完全重合）。
+- 90°/270° 时**内容宽高互换再画**(`cw=ih, ch=iw`)，旋转后正好填满内框，**不做非等比拉伸**，
+  所以横条频谱转90°会变成真正的竖条形态，而不是被压扁；
+- 裁剪=绘制区收到内框(`ix/iy/iw/ih`)，模块按内框重画，等价OBS crop的观感；
+- 数学已用4×4矩阵离线校验(横条400×100、竖条80×600、方块300×300×4个角度，
+  12/12组旋转后包围盒与原内框完全重合)。
 
 ## 六、随缩放自适应
 
@@ -125,18 +120,17 @@ OBS 自己的旋转是 `gs_matrix_rotaa4f(0,0,-1, RAD(deg))`（轴 -1、角度�
 
 - `render_vu()`：`w >= h * 1.6` → 横向电平条，否则竖向电平柱（峰值刻度一起转向）。
 - `render_spectrum()`：`w > h * 1.6` → 竖条频谱，否则横条频谱（低频在左/下）。
-- 其余模块（示波器/推力表/进度条/响度条）同样按 `w/h` 比值换向或等比缩放。
+- 其余模块(示波器/推力表/进度条/响度条)同样按`w/h`比值换向或等比缩放。
 - 结论：把模块拉成"面包条"就是横向，拉成"竖条"就是竖向，不需要手动切模式。
 
 ## 七、参数真的生效
 
-模块右键改的脚本参数会写进源设置（`<模块id>_<参数名>`），`load_settings()` 读进 `d->mp[][]`，
+模块右键改的脚本参数会写进源设置(`<模块id>_<参数名>`)，`load_settings()` 读进 `d->mp[][]`，
 渲染一律用 `par(d, 模块id, 参数名)` **按名字取值**（参数表顺序调整不影响渲染）。
 
-参数键名与各脚本 argparse 对齐（`--db-min` → `db_min` 等），只排除字符串类型（`--font` / `--preset` /
-`--color` / `--output` 这类在 OBS 里没有意义的项）：
+参数键名与各脚本argparse对齐(`--db-min` → `db_min`等)，只排除字符串类型(`--font`/`--preset`/`--color`/`--output`这类在OBS里没有意义的项)：
 
-- VU：`db_min` / `db_max` / `release` / `release_db` / `window` / `seg` / `peak_hold` / `peak_release` / `legend`
+- VU：`db_min`/`db_max`/`release`/`release_db`/`window`/`seg`/`peak_hold` / `peak_release` / `legend`
 - Spectrum_2d：`bands`(8~96，直接改柱子条数) / `fmin` / `fmax` / `linear` / `db_min` / `db_max` / `release` / `release_db`
 - Spectrum3DAudacious：`bars` / `rows` / `fmin` / `fmax` / `db_min` / `db_max` / `hue_offset`
 - Oscilloscope：`points` / `line_width` / `scale` / `show_peaks`
